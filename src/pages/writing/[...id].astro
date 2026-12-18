@@ -1,0 +1,38 @@
+---
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import { published, readTime } from '@/lib/content';
+import { slug } from '@/lib/learn';
+import { u } from '@/lib/url';
+export async function getStaticPaths() {
+  const all = await published('posts');
+  return all.map((post, i) => {
+    const sr = post.data.series ? all.filter(x => x.data.series === post.data.series).sort((a, b) => (a.data.part || 0) - (b.data.part || 0)) : [], k = sr.findIndex(x => x.id === post.id);
+    return { params: { id: post.id }, props: { post, series: sr, prev: sr.length ? sr[k - 1] : all[i + 1], next: sr.length ? sr[k + 1] : all[i - 1],
+      related: sr.length ? [] : all.filter(x => x.id !== post.id && !x.data.series && x.data.tags.some((t: string) => post.data.tags.includes(t))).slice(0, 3) } };
+  });
+}
+const { post, series, prev, next, related } = Astro.props as any; const d = post.data;
+const { Content, headings } = await render(post);
+const toc = headings.filter(h => h.depth === 2);
+const f = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const lbl = (p: any) => (p.data.series ? `Part ${p.data.part}: ` : '') + p.data.title;
+---
+<Base title={d.title} description={d.excerpt} wide math={post.body.includes('$')}>
+  <div class="docs nolead">
+  <article class="article" style="max-width:none">
+    <p class="mono">{d.pinned && <span class="pin">📌 </span>}<span class="chip">{d.series ? `${d.series} · Part ${d.part} of ${series.length}` : d.category}</span> {!d.series && f(d.date)} {!d.series && '·'} {readTime(post.body)}{d.updated && <> · updated {f(d.updated)}</>}</p>
+    <h1>{d.title}</h1>
+    {d.excerpt && <p class="lede">{d.excerpt}</p>}
+    {d.cover && <img class="cover" src={d.cover.startsWith('/') ? u(d.cover) : d.cover} alt="" />}
+    {series.length > 0 && <nav class="course"><p class="mono dim" style="margin:0">Course: {d.series}</p><ol>{series.map((s: any) => <li><a href={u(`/writing/${s.id}/`)} aria-current={s.id === post.id ? 'page' : undefined}><span class="mono">{String(s.data.part).padStart(2, '0')}</span> {s.data.title}</a></li>)}</ol></nav>}
+    <div class="prose"><Content /></div>
+    <div class="tags mono dim">{d.tags.map((t: string) => <a href={u(`/tags/#${slug(t)}`)}><span>{t}</span></a>)}</div>
+    {related.length > 0 && <><h2 class="label">Related</h2>{related.map((r: any) => <a class="row" href={u(`/writing/${r.id}/`)}><span class="mono">{r.data.category}</span><div><h3>{r.data.title}</h3></div></a>)}</>}
+    <nav class="pager mono" style="display:flex;justify-content:space-between;gap:1rem;margin-top:2.5rem">
+      {prev ? <a href={u(`/writing/${prev.id}/`)}>← {lbl(prev)}</a> : <span />}{next ? <a href={u(`/writing/${next.id}/`)}>{lbl(next)} →</a> : <span />}
+    </nav>
+  </article>
+  <aside class="toc-side">{toc.length > 1 && <span class="mono dim">On this page</span>}{toc.length > 1 && toc.map(h => <a href={`#${h.slug}`}>{h.text}</a>)}</aside>
+  </div>
+</Base>

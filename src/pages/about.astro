@@ -1,0 +1,31 @@
+---
+import Base from '@/layouts/Base.astro';
+import Timeline from '@/components/Timeline.astro';
+import about from '@/data/about.json';
+import { u } from '@/lib/url';
+const paras = about.bio.split(/\n{2,}/).map((p: string) => p.trim()).filter(Boolean);
+---
+<Base title="About" description={`${about.role}. ${about.lead}`}>
+  <section class="about-hero">
+    <canvas id="bits" aria-hidden="true"></canvas>
+    <div class="ah-in"><p class="mono dim" style="margin:0 0 .8rem">{about.role}</p><h1 style="margin:0 0 .6rem">About</h1><p class="big" style="max-width:20ch">{about.lead}</p>
+      <div class="tags mono dim" style="margin-top:1.2rem">{about.traits.map((t: string) => <span>{t}</span>)}</div></div>
+    <img class="me" src={u('/me.jpg')} width="136" height="136" alt="Pixel-art portrait of Harshit Mishra" />
+  </section>
+  <section class="sec"><div class="prose" style="max-width:62ch">{paras.map((p: string) => <p>{p}</p>)}</div></section>
+  {about.style.length > 0 && <section class="sec"><span class="mono dim">Cognitive style</span><h2>How I <em>think</em>.</h2><div class="grid">{about.style.map((s: any) => <div class="tile"><h3>{s.title}</h3><p>{s.text}</p></div>)}</div></section>}
+  <section class="sec"><span class="mono dim">Timeline</span><h2>A state map, from grey to <em>colour</em>.</h2>
+    <p class="dim" style="max-width:60ch">Each phase has a mechanism and one fact that marks it. Grey is low clarity, colour is momentum. Each 0 or 1 above is a state.</p>
+    <Timeline events={about.events} /></section>
+  <section class="sec"><p class="mono"><a href={u('/moments/')} style="color:var(--hot)">Moments</a> · <a href={u('/research/')} style="color:var(--hot)">Research</a> · <a href={u('/#contact')} style="color:var(--hot)">Contact</a></p></section>
+</Base>
+<script is:inline>
+(() => {
+  const c = document.getElementById('bits'), x = c.getContext('2d'), fs = 16; let W, H, drops;
+  const size = () => { W = c.width = c.clientWidth; H = c.height = c.clientHeight; drops = Array.from({ length: Math.floor(W / fs) }, () => Math.random() * H / fs); };
+  size(); addEventListener('resize', size);
+  const draw = () => { x.clearRect(0, 0, W, H); x.font = fs + 'px "DM Mono",monospace'; x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#000';
+    drops.forEach((y, i) => { for (let k = 0; k < 7; k++) { x.globalAlpha = .2 * (1 - k / 7); x.fillText(((i * 7 + k + Math.floor(y)) % 3 === 0) ? '1' : '0', i * fs, (y - k) * fs); } drops[i] = y * fs > H + 7 * fs && Math.random() > .95 ? 0 : y + .3; }); x.globalAlpha = 1; };
+  draw(); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(draw, 90);
+})();
+</script>

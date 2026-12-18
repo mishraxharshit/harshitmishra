@@ -1,0 +1,30 @@
+---
+import Base from '@/layouts/Base.astro';
+import { published, readTime } from '@/lib/content';
+import { u } from '@/lib/url';
+const all = (await published('posts')).sort((a: any, b: any) => +b.data.pinned - +a.data.pinned);
+const courses = new Map<string, any[]>();
+all.filter(p => p.data.series).forEach(p => courses.set(p.data.series, [...(courses.get(p.data.series) || []), p]));
+courses.forEach(l => l.sort((a, b) => (a.data.part || 0) - (b.data.part || 0)));
+const posts = all.filter(p => !p.data.series);
+const chips = [...new Set(posts.flatMap(p => [p.data.category, ...p.data.tags]))];
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+---
+<Base title="Writing" description="Courses, learning logs, projects and field notes by Harshit Mishra.">
+  <div style="padding:2rem 0 1rem"><h1>Writing</h1><p class="dim" style="margin:0">Courses, learning logs and field notes.</p></div>
+  <p class="mono dim" style="margin:0 0 1rem"><a href={u('/archive/')}>Archive</a> · <a href={u('/tags/')}>Tags</a> · <a href={u('/rss.xml')}>RSS</a></p>
+  {courses.size > 0 && <section><h2 class="label">Courses</h2>
+    {[...courses].map(([name, l]) => <a class="row" href={u(`/writing/${l[0].id}/`)}><span class="mono">{l.length} parts</span><div><h3>{name}</h3><p>{l[0].data.excerpt}</p></div></a>)}</section>}
+  {posts.length > 0 && <h2 class="label">Field notes</h2>}
+  {posts.length > 0 && <div class="filters" id="filters"><button class="chip" data-f="all" aria-pressed="true">All · {posts.length}</button>{chips.map(t => <button class="chip" data-f={t} aria-pressed="false">{t}</button>)}</div>}
+  <section id="rows">
+    {posts.length === 0 && courses.size === 0 && <p class="dim">Nothing published yet.</p>}
+    {posts.map(p => <a class="row" href={u(`/writing/${p.id}/`)} data-k={[p.data.category, ...p.data.tags].join('|')}>
+      <span class="mono">{p.data.pinned ? '📌 ' : ''}{fmt(p.data.date)}</span>
+      <div><h3>{p.data.title}</h3><p>{p.data.excerpt} <span class="mono">{readTime(p.body)}</span></p><div class="tags mono dim">{p.data.tags.map((t: string) => <span>{t}</span>)}</div></div></a>)}
+  </section>
+</Base>
+<script is:inline>
+const bs = [...document.querySelectorAll('#filters button')];
+bs.forEach(b => b.onclick = () => { bs.forEach(x => x.setAttribute('aria-pressed', x === b)); document.querySelectorAll('#rows .row').forEach(r => r.hidden = b.dataset.f !== 'all' && !r.dataset.k.split('|').includes(b.dataset.f)); });
+</script>

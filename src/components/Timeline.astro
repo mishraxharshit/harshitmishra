@@ -1,0 +1,29 @@
+---
+const { events } = Astro.props;
+const n = events.length, W = 600, mood = (e: any) => Math.min(100, Math.max(0, +e.mood || 0));
+const pts = events.map((e: any, i: number) => ({ x: n > 1 ? (i / (n - 1)) * W : W / 2, y: 10 + 100 - mood(e), m: mood(e) }));
+const d = pts.length ? `M${pts[0].x} ${pts[0].y}` + pts.slice(1).map((p: any, i: number) => { const a = pts[i], mx = (a.x + p.x) / 2; return ` C${mx} ${a.y} ${mx} ${p.y} ${p.x} ${p.y}`; }).join('') : '';
+const bits = events.map((e: any) => (mood(e) >= 50 ? 1 : 0));
+---
+{n > 0 && <section class="tl">
+  <p class="mono dim">State sequence: <span class="bits">{bits.map((b: number, i: number) => <i class={b ? 'one' : 'zero'} title={`${events[i].year} · ${events[i].title}`}>{b}</i>)}</span></p>
+  <div class="tl-curve">
+    <svg viewBox="0 0 600 120" role="img" aria-label="Clarity and momentum over time"><path d={d} pathLength="1" />{pts.map((p: any) => <circle cx={p.x} cy={p.y} r="5" style={`--m:${p.m}`} />)}</svg>
+    <p class="mono dim axis"><span>{events[0].year}</span><span>clarity / momentum</span><span>{events[n - 1].year}</span></p>
+  </div>
+  <ol class="tl-list">
+    {events.map((e: any, i: number) => <li class="ev" data-side={i % 2 ? 'r' : 'l'} style={`--m:${mood(e)}`}>
+      <span class="node"></span>
+      <div class="ev-card"><span class="mono yr">{e.year}</span><h3>{e.title}</h3><p>{e.text}</p>{e.fact && <p class="mono dim fact">{e.fact}</p>}</div>
+    </li>)}
+  </ol>
+</section>}
+<script is:inline>
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
+  document.querySelectorAll('.tl .ev, .tl-curve').forEach(el => io.observe(el));
+  const list = document.querySelector('.tl-list'); if (!list) return;
+  const spine = () => { const r = list.getBoundingClientRect(); list.style.setProperty('--p', Math.max(0, Math.min(1, (innerHeight * .6 - r.top) / r.height))); };
+  addEventListener('scroll', spine, { passive: true }); spine();
+})();
+</script>

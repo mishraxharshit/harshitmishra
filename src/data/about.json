@@ -1,0 +1,116 @@
+{
+  "role": "Co-founder · Engineer turned entrepreneur",
+  "lead": "I take ideas from a hunch to something that holds up.",
+  "traits": [
+    "Binary thinker",
+    "Cognitive science",
+    "Autodidact",
+    "Teach & share",
+    "Nature photography"
+  ],
+  "bio": "Engineer turned entrepreneur and co-founder. Binary thinker, cognitive science enthusiast and autodidact. I love to teach and share, and I'm a weekend nature photographer.\n\nI take ideas from a hunch to something that holds up.",
+  "style": [
+    {
+      "title": "Binary thinking",
+      "text": "Decide, test, keep what holds up."
+    },
+    {
+      "title": "Cognitive science",
+      "text": "Curious about how minds work, mine included."
+    },
+    {
+      "title": "Teach and share",
+      "text": "Explaining something is the fastest way to find out if I understand it."
+    },
+    {
+      "title": "Nature",
+      "text": "Weekends outdoors, turning observation into small moments."
+    }
+  ],
+  "events": [
+    {
+      "year": "1999",
+      "title": "Initial state",
+      "text": "Starting conditions: a modest-income family and limited resources.",
+      "fact": "Born in India",
+      "mood": 55
+    },
+    {
+      "year": "2015",
+      "title": "Baseline",
+      "text": "An early signal that effort converts into results.",
+      "fact": "Class 10 · 8.0 CGPA",
+      "mood": 75
+    },
+    {
+      "year": "2015–2017",
+      "title": "Attention capture",
+      "text": "Low-effort rewards outcompete effortful goals. Avoidance replaces action.",
+      "fact": "Long hours of gaming",
+      "mood": 25
+    },
+    {
+      "year": "2017–2019",
+      "title": "Error signal",
+      "text": "Reality stops accepting the pretence. Feedback arrives as failure, repeatedly.",
+      "fact": "Class 12 ×2 · JEE ×3",
+      "mood": 15
+    },
+    {
+      "year": "2019",
+      "title": "Reset",
+      "text": "Lower the bar, restart the loop. Pass first, optimise later.",
+      "fact": "Class 12 passed · 55%",
+      "mood": 40
+    },
+    {
+      "year": "2019–2023",
+      "title": "Build",
+      "text": "Steady practice in a modest environment.",
+      "fact": "ECE · Medicaps University, Indore · ~7.4 CGPA",
+      "mood": 55
+    },
+    {
+      "year": "After college",
+      "title": "Closed door",
+      "text": "A prediction fails again. The goal changes; the method stays: try, observe, adjust.",
+      "fact": "GATE ×2",
+      "mood": 35
+    },
+    {
+      "year": "Teaching",
+      "title": "Feedback loop",
+      "text": "Explaining what I know shows what I don't. Learning becomes shared.",
+      "fact": "Programming · Maths · Physics",
+      "mood": 65
+    },
+    {
+      "year": "A new connection",
+      "title": "Opportunity",
+      "text": "A student in France offers work in his business. The collaboration deepens.",
+      "fact": "Today: co-founder",
+      "mood": 80
+    },
+    {
+      "year": "Ongoing",
+      "title": "Metacognition",
+      "text": "Thinking about thinking: why do I react the way I do? Cognitive science becomes a lens.",
+      "fact": "Self-taught",
+      "mood": 85
+    },
+    {
+      "year": "Weekends",
+      "title": "Restoration",
+      "text": "Nature resets attention. Photography turns observation into practice.",
+      "fact": "Wildlife moments",
+      "mood": 85
+    },
+    {
+      "year": "Next",
+      "title": "Open state",
+      "text": "No fixed plan, one binary rule: decide, test, keep what holds up.",
+      "fact": "?",
+      "mood": 60
+    }
+  ]
+}
